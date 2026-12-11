@@ -1,0 +1,19 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# 저장소 루트의 이 파일로 Render가 무료 웹 서비스를 자동 구성합니다.
+#   배포: https://render.com/deploy?repo=https://github.com/muno-gpt/gangdong-rag-chatbot
+services:
+  - type: web
+    name: gangdong-rag-chatbot
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
