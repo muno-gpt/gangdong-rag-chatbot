@@ -302,6 +302,8 @@ python tools/generate_docs_from_docx.py
 로컬 `python app.py`는 개발용 서버입니다. 공개 주소로 시연하려면 Render 무료 웹 서비스에
 같은 저장소를 그대로 올리면 됩니다. 배포 설정은 저장소에 이미 들어 있습니다(`render.yaml`·`Procfile`).
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/muno-gpt/gangdong-rag-chatbot)
+
 - 저장소: <https://github.com/muno-gpt/gangdong-rag-chatbot> (public)
 - 한 번에 배포: <https://render.com/deploy?repo=https://github.com/muno-gpt/gangdong-rag-chatbot>
 - 실행 명령: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120`
